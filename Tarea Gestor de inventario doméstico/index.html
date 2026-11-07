@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventario de taller de bicicletas</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Inventario del taller</h1>
+
+    <form id="formulario-producto" novalidate>
+      <label>Nombre <input type="text" name="nombre" id="nombre"></label>
+      <label>Categoría <input type="text" name="categoria" id="categoria"></label>
+      <label>Cantidad <input type="number" name="cantidad" id="cantidad" step="1"></label>
+      <label>Precio <input type="number" name="precio" id="precio" step="0.01"></label>
+      <button type="submit">Agregar producto</button>
+    </form>
+    <p id="mensaje-error" role="alert"></p>
+
+    <label class="filtro">Filtrar por categoría
+      <select id="filtro-categoria">
+        <option value="todas">todas</option>
+      </select>
+    </label>
+
+    <div class="indicadores">
+      <p>Productos <strong id="total-productos">0</strong></p>
+      <p>Unidades <strong id="total-unidades">0</strong></p>
+      <p>Valor total <strong id="valor-total">0</strong></p>
+      <p>Agotados <strong id="total-agotados">0</strong></p>
+    </div>
+    <!-- Los indicadores reflejan los productos visibles (filtro aplicado). -->
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th><th>Categoría</th><th>Cantidad</th><th>Precio</th>
+          <th>Subtotal</th><th>Estado</th><th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-inventario"></tbody>
+    </table>
+    <p id="mensaje-vacio" hidden>No hay productos en esta categoría. Cambia el filtro o agrega uno nuevo.</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

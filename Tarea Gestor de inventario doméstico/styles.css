@@ -1,0 +1,91 @@
+:root {
+  --fondo: #f3f5f2;
+  --superficie: #ffffff;
+  --texto: #1d2a24;
+  --acento: #1f6f5c;
+  --borde: #cfd8d2;
+  --error: #b3261e;
+  --agotado: #fbeaea;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #14201b;
+    --superficie: #1c2c25;
+    --texto: #e6efe9;
+    --acento: #5fc2a6;
+    --borde: #35493f;
+    --error: #ff8a80;
+    --agotado: #3a2224;
+    color-scheme: dark;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+h1 { margin-top: 0; }
+
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  align-items: end;
+}
+
+label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.9rem; }
+
+input, select, button {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+button { cursor: pointer; }
+button[type="submit"] { background: var(--acento); border-color: var(--acento); color: #fff; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+
+#mensaje-error { color: var(--error); min-height: 1.4rem; margin: 0.5rem 0; }
+
+.filtro { max-width: 260px; margin: 0.5rem 0 1rem; }
+
+.indicadores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+.indicadores p { margin: 0; }
+.indicadores strong { font-size: 1.3rem; margin-left: 0.25rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--superficie);
+  display: block;
+  overflow-x: auto;
+}
+th, td { padding: 0.6rem; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+tr.agotado { background: var(--agotado); }
+tr.agotado td:first-child { text-decoration: line-through; }
+
+td button { margin-right: 0.35rem; }
+.btn-eliminar { color: var(--error); }
+
+#mensaje-vacio { padding: 1rem 0; }
