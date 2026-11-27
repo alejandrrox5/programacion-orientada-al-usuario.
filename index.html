@@ -1,18 +1,128 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tabla de multiplicar</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación del contraste de color en un artículo web según las pautas WCAG 2.2</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Tabla de multiplicar</h1>
+    <main id="articulo" class="articulo">
+        <header>
+            <h1>Evaluación del contraste de color en un artículo web según las pautas WCAG 2.2</h1>
+            <p class="autor">Adrian Alejandro Salinas Candelario</p>
+            <p class="afiliacion">Técnico en Desarrollo de Software, Universidad Centroamericana José Simeón Cañas (UCA)</p>
+            <p class="contacto">00048326@uca.edu.sv</p>
+        </header>
 
-  <input type="number" id="numero" value="1">
-  <button id="calcular">Calcular</button>
+        <section>
+            <h2>Resumen</h2>
+            <p class="resumen">La legibilidad de un artículo web depende en buena medida del contraste entre el color del texto y el del fondo. Este trabajo evalúa la paleta de una página con formato IEEE a una columna, desarrollada con HTML y CSS básico, frente a los criterios de contraste de las pautas WCAG 2.2. Se calculó la razón de contraste de cinco combinaciones de color mediante la fórmula de luminancia relativa y se comparó cada valor con los umbrales de los niveles AA y AAA. Los resultados muestran que todas las combinaciones alcanzan al menos el nivel AA y tres alcanzan el nivel AAA. Se concluye que la paleta es adecuada para la lectura prolongada.</p>
+        </section>
 
-  <p id="resultado"></p>
+        <section>
+            <h2>Palabras clave</h2>
+            <p class="palabras-clave">accesibilidad web; contraste de color; css; legibilidad; wcag</p>
+        </section>
 
-  <script src="script.js"></script>
+        <section>
+            <h2>I. Introducción</h2>
+            <p>La legibilidad es una condición básica de la usabilidad, pues quien no logra leer el contenido no puede utilizarlo [1]. El contraste entre texto y fondo es uno de los factores más sencillos de medir y de corregir. El objetivo de este trabajo es verificar si la paleta de colores de un artículo con formato IEEE, construido con HTML y CSS básico, cumple los criterios de contraste de las pautas de accesibilidad WCAG 2.2.</p>
+        </section>
+
+        <section>
+            <h2>II. Marco teórico</h2>
+            <p>Las pautas WCAG 2.2, publicadas por el World Wide Web Consortium, definen criterios verificables para que el contenido web sea perceptible por la mayor cantidad posible de personas [2]. En materia de color, establecen los siguientes puntos:</p>
+            <ul>
+                <li>El nivel AA exige una razón de contraste mínima de 4.5:1 para texto de tamaño normal.</li>
+                <li>El nivel AAA exige una razón mínima de 7:1 para ese mismo tipo de texto.</li>
+                <li>La razón se calcula a partir de la luminancia relativa de ambos colores y varía entre 1:1 y 21:1.</li>
+            </ul>
+            <p>Los usuarios suelen recorrer las páginas en lugar de leerlas con detenimiento, por lo que el texto debe distinguirse a simple vista [3], y los enlaces deben ofrecer retroalimentación visible al interactuar con ellos [4].</p>
+        </section>
+
+        <section>
+            <h2>III. Metodología o desarrollo</h2>
+            <p>El estudio se centró en la hoja de estilos del propio artículo, escrita en CSS según la referencia técnica de MDN [5]. Los pasos principales fueron los siguientes:</p>
+            <ol>
+                <li>Selección de cinco combinaciones de texto y fondo utilizadas en la hoja de estilos.</li>
+                <li>Conversión de cada color hexadecimal a luminancia relativa.</li>
+                <li>Cálculo de la razón de contraste con la fórmula (L1 + 0.05) / (L2 + 0.05), donde L1 es la luminancia mayor.</li>
+                <li>Comparación de cada resultado con los umbrales de 4.5:1 y 7:1.</li>
+            </ol>
+            <h3>Herramientas empleadas</h3>
+            <p>Los cálculos se realizaron con un programa breve en Python.</p>
+        </section>
+
+        <section>
+            <h2>IV. Resultados y discusión</h2>
+            <p>La Tabla I presenta la razón de contraste de cada combinación. Todas superan 4.5:1 (nivel AA); el texto general, los títulos y los encabezados de tabla superan además 7:1 (nivel AAA) [2].</p>
+            <table>
+                <caption class="titulo-tabla">Tabla I. Razón de contraste de la paleta del artículo</caption>
+                <thead>
+                    <tr>
+                        <th>Elemento</th>
+                        <th>Texto / fondo</th>
+                        <th>Contraste</th>
+                        <th>Nivel</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Texto general</td>
+                        <td>#1A1A1A / #FFFFFF</td>
+                        <td>17.40:1</td>
+                        <td>AAA</td>
+                    </tr>
+                    <tr>
+                        <td>Títulos</td>
+                        <td>#0B3C5D / #FFFFFF</td>
+                        <td>11.55:1</td>
+                        <td>AAA</td>
+                    </tr>
+                    <tr>
+                        <td>Enlaces y subtemas</td>
+                        <td>#1D6A9E / #FFFFFF</td>
+                        <td>5.82:1</td>
+                        <td>AA</td>
+                    </tr>
+                    <tr>
+                        <td>Enlace con cursor encima</td>
+                        <td>#C0392B / #FFFFFF</td>
+                        <td>5.44:1</td>
+                        <td>AA</td>
+                    </tr>
+                    <tr>
+                        <td>Encabezado de tabla</td>
+                        <td>#0B3C5D / #EFEFEF</td>
+                        <td>10.04:1</td>
+                        <td>AAA</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>Los enlaces y el estado de cursor encima quedan más cerca del mínimo. Debe interpretarse con cautela: solo se evaluó el texto, no los bordes ni otros elementos gráficos, y no hubo pruebas con personas usuarias.</p>
+        </section>
+
+        <section>
+            <h2>V. Conclusiones</h2>
+            <p>La paleta analizada cumple el objetivo planteado: las cinco combinaciones alcanzan el nivel AA y tres de ellas el nivel AAA, lo que la hace adecuada para una lectura prolongada. Como trabajo futuro se recomienda verificar el contraste de los elementos no textuales y validar la legibilidad con un grupo de lectores.</p>
+        </section>
+
+        <section>
+            <h2>Referencias</h2>
+            <ol class="referencias">
+                <li>[1] J. Nielsen, <em>Usability Engineering</em>. Boston, MA, USA: Academic Press, 1993.</li>
+                <li>[2] W3C, "Web Content Accessibility Guidelines (WCAG) 2.2," W3C Recommendation, Oct. 2023. [Online]. Available: <a href="https://www.w3.org/TR/WCAG22/">https://www.w3.org/TR/WCAG22/</a>. Accessed: Nov. 26, 2026.</li>
+                <li>[3] S. Krug, <em>Don't Make Me Think, Revisited</em>, 3rd ed. Berkeley, CA, USA: New Riders, 2014.</li>
+                <li>[4] D. A. Norman, <em>The Design of Everyday Things</em>, rev. ed. New York, NY, USA: Basic Books, 2013.</li>
+                <li>[5] Mozilla Contributors, "CSS: Hojas de estilo en cascada," <em>MDN Web Docs</em>. [Online]. Available: <a href="https://developer.mozilla.org/es/docs/Web/CSS">https://developer.mozilla.org/es/docs/Web/CSS</a>. Accessed: Nov. 26, 2026.</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer>
+        <p>Asignatura: Programación Orientada al Usuario. Fecha: 26 de noviembre de 2026.</p>
+        <p>Declaración de autoría: el texto de este artículo es de mi autoría. Utilicé inteligencia artificial como apoyo para estructurar el código HTML y CSS y para revisar la redacción; revisé y validé el resultado final.</p>
+    </footer>
 </body>
 </html>

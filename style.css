@@ -1,0 +1,190 @@
+/* --- Reglas generales --- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1A1A1A;
+    background-color: #F4F4F4;
+    margin: 0;
+    padding: 20px;
+}
+
+/* --- Contenedor del artículo --- */
+.articulo {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px;
+    border: 1px solid #CCCCCC;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+#articulo {
+    display: block;
+}
+
+/* --- Títulos --- */
+h1,
+h2,
+h3 {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0B3C5D;
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+h2 {
+    font-size: 16px;
+    text-transform: uppercase;
+    color: #0B3C5D;
+    text-align: left;
+    margin: 24px 0 12px 0;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #CCCCCC;
+}
+
+h3 {
+    font-size: 14px;
+    color: #1D6A9E;
+    text-align: left;
+}
+
+/* --- Datos del autor --- */
+.autor {
+    font-size: 14px;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.afiliacion {
+    font-size: 12px;
+    text-align: center;
+    margin: 0 0 4px 0;
+}
+
+.contacto {
+    font-size: 12px;
+    text-align: center;
+    margin: 0 0 12px 0;
+}
+
+/* --- Texto corrido --- */
+p {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0 0 12px 0;
+}
+
+li {
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0 0 6px 0;
+}
+
+/* --- Resumen y palabras clave --- */
+.resumen {
+    font-size: 11px;
+    font-style: italic;
+    text-align: justify;
+    border-left: 4px solid #0B3C5D;
+    padding: 12px 16px;
+    margin-bottom: 20px;
+}
+
+.palabras-clave {
+    font-size: 11px;
+    font-style: italic;
+    text-align: justify;
+    margin: 0 0 12px 0;
+}
+
+/* --- Enlaces --- */
+a {
+    color: #1D6A9E;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a:hover {
+    color: #C0392B;
+    text-decoration: underline;
+}
+
+/* --- Tablas --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+}
+
+.titulo-tabla {
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+    padding-bottom: 8px;
+}
+
+th {
+    background-color: #EFEFEF;
+    color: #0B3C5D;
+    text-align: left;
+    border: 1px solid #CCCCCC;
+    padding: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+}
+
+td {
+    border: 1px solid #CCCCCC;
+    padding: 8px;
+    font-size: 12px;
+    text-align: left;
+}
+
+/* --- Figuras --- */
+figcaption {
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    margin: 0 auto;
+}
+
+/* --- Referencias --- */
+.referencias {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.referencias li {
+    font-size: 11px;
+    padding-left: 24px;
+    text-indent: -24px;
+}
+
+/* --- Pie de página --- */
+footer {
+    max-width: 800px;
+    margin: 16px auto 0 auto;
+    padding: 0 8px;
+}
+
+footer p {
+    font-size: 11px;
+    text-align: center;
+    margin: 0 0 6px 0;
+}
